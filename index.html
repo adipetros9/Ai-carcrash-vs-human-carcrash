@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI vs Human Car Crashes</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Bebas+Neue&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="tooltip" id="tooltip">
+    <div class="tooltip-title" id="tt-title"></div>
+    <div id="tt-body"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sticky-nav">
+    <button class="nav-btn active" onclick="scrollSec('s-overview')">Overview</button>
+    <button class="nav-btn" onclick="scrollSec('s-severity')">Severity</button>
+    <button class="nav-btn" onclick="scrollSec('s-causes')">Causes</button>
+    <button class="nav-btn" onclick="scrollSec('s-compare')">Compare</button>
+    <button class="nav-btn" onclick="scrollSec('s-simulator')">Simulator</button>
+    <button class="nav-btn" onclick="scrollSec('s-timeline')">Timeline</button>
+    <button class="nav-btn" onclick="scrollSec('s-numbers')">Key Numbers</button>
+  </nav>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-tag"><span class="live-dot"></span>INTERACTIVE DATA REPORT — 2024–2025</div>
+    <h1><span class="ai-word">AI</span><span class="vs">VS</span><span class="human-word">HUMAN</span><br>CAR CRASHES</h1>
+    <p class="subtitle">Hover anything for context. Drag the simulator. Filter the table. Click timeline dots.</p>
+  </div>
+
+  <!-- Section 1: Overview -->
+  <div id="s-overview" class="reveal">
+    <div class="section-label">01 — Crashes Per Million Miles</div>
+    <div class="hero-grid" id="hero-grid"></div>
+  </div>
+
+  <!-- Section 2: Severity -->
+  <div id="s-severity" class="reveal">
+    <div class="section-label">02 — Crash Severity & Conditions</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('t-reduction', this)">AI Improvements</button>
+      <button class="tab-btn" onclick="switchTab('t-weaknesses', this)">AI Weaknesses</button>
+      <button class="tab-btn" onclick="switchTab('t-conditions', this)">Road Conditions</button>
+    </div>
+    <div id="t-reduction" class="tab-panel active">
+      <div class="chart-title">% Reduction in Crash Events — AI vs Human Benchmark</div>
+      <div id="t-reduction-bars"></div>
+    </div>
+    <div id="t-weaknesses" class="tab-panel">
+      <div class="chart-title">Scenarios Where AI Performs WORSE Than Humans</div>
+      <div id="t-weaknesses-bars"></div>
+    </div>
+    <div id="t-conditions" class="tab-panel">
+      <div class="chart-title">Relative Crash Risk by Road Condition</div>
+      <div id="t-conditions-bars"></div>
+    </div>
+  </div>
+
+  <!-- Section 3: Causes -->
+  <div id="s-causes" class="reveal">
+    <div class="section-label">03 — Root Cause Distribution</div>
+    <div class="hero-grid">
+      <div class="hero-card">
+        <div class="chart-title">Human Crash — Primary Causes</div>
+        <p class="cause-desc">
+          <strong class="cause-strong-human">94% Human Error:</strong> Speeding, distraction, impairment.<br>
+          <strong class="cause-strong-accent">6% Other:</strong> Road defects, mechanical failure, extreme weather.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="chart-title">AV Crash — Primary Causes</div>
+        <p class="cause-desc">
+          <strong class="cause-strong-ai">43.5% Speed Issue:</strong> Too fast for conditions.<br>
+          <strong class="cause-strong-human">~22% Other Driver:</strong> Rear-end collision.<br>
+          <strong class="cause-strong-accent">~34.5% Sensor Limit:</strong> Edge cases, dawn/dusk, unusual markings.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Comparison Table -->
+  <div id="s-compare" class="reveal">
+    <div class="section-label">04 — Head-to-Head Comparison</div>
+    <div class="filter-bar">
+      <button class="filter-chip active" onclick="filterTable('all', this)">All Metrics</button>
+      <button class="filter-chip" onclick="filterTable('ai-wins', this)">AI Wins</button>
+      <button class="filter-chip" onclick="filterTable('human-wins', this)">Human Wins</button>
+    </div>
+    <div id="comp-table-container" class="comp-table-wrapper"></div>
+  </div>
+
+  <!-- Section 5: Simulator -->
+  <div id="s-simulator" class="reveal">
+    <div class="section-label">05 — Miles Driven Simulator</div>
+    <div id="simulator-container"></div>
+  </div>
+
+  <!-- Section 6: Timeline -->
+  <div id="s-timeline" class="reveal">
+    <div class="section-label">06 — AV Safety Progress Over Time</div>
+    <div class="timeline-block">
+      <div class="chart-title">AV vs Human Injury Crash Rate — Per Million Miles</div>
+      <div class="tl-chart">
+        <svg id="tl-svg" class="tl-svg" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 7: Key Numbers -->
+  <div id="s-numbers" class="reveal">
+    <div class="section-label">07 — Key Numbers</div>
+    <div id="key-numbers" class="kn-grid"></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-info">
+    <p>Data sources: Waymo Public Reports, NHTSA, academic crash databases. Hover elements for detailed tooltips.</p>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      initDashboard();
+      bindAllTooltips();
+      animateHeroNumbers();
+      animateBars();
+      checkReveal();
+      updateSim();
+    });
+  </script>
+</body>
+</html>
