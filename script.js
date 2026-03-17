@@ -70,6 +70,51 @@ const DATA = {
   ]
 };
 
+// ––– Themes –––
+const themes = {
+  light: {
+    bg: 'white',
+    surface: '#f5f5f5',
+    surface2: '#e0e0e0',
+    border: '#cccccc',
+    text: '#666666',
+    muted: '#999999',
+    navBg: 'rgba(255, 255, 255, 0.95)'
+  },
+  dark: {
+    bg: '#0a0a0f',
+    surface: '#12121a',
+    surface2: '#16161f',
+    border: '#1e1e2e',
+    text: '#cccccc',
+    muted: '#5a5a78',
+    navBg: 'rgba(10, 10, 15, 0.92)'
+  }
+};
+
+let currentTheme = 'light';
+
+function applyTheme(theme) {
+  const root = document.documentElement;
+  const vars = themes[theme];
+  Object.keys(vars).forEach(key => {
+    if (key === 'navBg') {
+      document.querySelector('.sticky-nav').style.background = vars.navBg;
+    } else {
+      root.style.setProperty(`--${key}`, vars[key]);
+    }
+  });
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.textContent = theme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode';
+  }
+}
+
+function toggleTheme() {
+  currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+  applyTheme(currentTheme);
+}
+
 // ––– Generator Functions –––
 function genHeroGrid(data) {
   return data.map(card => `
@@ -147,6 +192,42 @@ function genKeyNumbers(data) {
   `).join('');
 }
 
+function genSimulator() {
+  return `
+    <div style="background: var(--surface); padding: 32px; border-radius: 4px;">
+      <div style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-bottom: 16px;">DRAG TO SIMULATE</div>
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px;">
+        <span style="font-size: 14px; color: var(--text);">Miles Driven:</span>
+        <input type="range" id="miles-slider" min="1" max="100" value="10" style="flex: 1;">
+        <span id="miles-val" style="font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--ai);">10M</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        <div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span style="font-size: 12px; color: var(--ai);">AI / AV CRASHES</span>
+            <span id="sim-ai-num" style="font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--ai);">6</span>
+          </div>
+          <div style="height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden;">
+            <div id="sim-ai-bar" style="height: 100%; background: var(--ai); width: 50%;"></div>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span style="font-size: 12px; color: var(--human);">HUMAN CRASHES</span>
+            <span id="sim-human-num" style="font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--human);">45</span>
+          </div>
+          <div style="height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden;">
+            <div id="sim-human-bar" style="height: 100%; background: var(--human); width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 24px; font-size: 14px; color: var(--accent);">
+        <span style="font-family: 'Bebas Neue', sans-serif; font-size: 32px;" id="sim-saved">39</span> crashes prevented
+      </div>
+    </div>
+  `;
+}
+
 // ––– Initialize HTML from Data –––
 function initDashboard() {
   const heroGrid = document.getElementById('hero-grid');
@@ -174,6 +255,10 @@ function initDashboard() {
     const slider = document.getElementById('miles-slider');
     if (slider) slider.addEventListener('input', updateSim);
   }
+
+  // theme toggle
+  const themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
 }
 
 // ––– Tooltip System –––
@@ -389,6 +474,7 @@ window.addEventListener('load', checkReveal);
 
 // ––– Initialize –––
 window.addEventListener('load', () => {
+  applyTheme('light');
   updateSim();
   checkReveal();
 });
